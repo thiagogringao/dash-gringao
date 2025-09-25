@@ -1,0 +1,629 @@
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["views"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model caixas {
+  COD_LOCAL                String    @db.VarChar(3)
+  CAIXA                    String    @db.VarChar(3)
+  TIPO_PONTO               String    @db.VarChar(1)
+  CAMINHO                  String    @db.VarChar(80)
+  CAIXA_COMPARTILHADA      String?   @db.VarChar(1)
+  DATA_CAD                 DateTime? @db.DateTime(0)
+  DATA_ALT                 DateTime? @db.DateTime(0)
+  TIPO_IMPORTACAO          String?   @db.VarChar(1)
+  CODIGO_MODELO_TRIBUTACAO String?   @db.VarChar(3)
+  CAIXA_NFCE               String?   @db.VarChar(1)
+
+  @@id([COD_LOCAL, CAIXA])
+}
+
+model caixas_troca {
+  LOJA               String?  @db.VarChar(3)
+  VALOR              Decimal? @db.Decimal(19, 4)
+  CODIGO_INTERNO     String?  @db.VarChar(9)
+  QUANTIDADE         Float?   @db.Float
+  DATA               DateTime @db.DateTime(0)
+  CAIXA              String?  @db.VarChar(3)
+  BOLETA             String?  @db.VarChar(13)
+  IMPORTADO          String?  @db.VarChar(1)
+  VALOR_VENDA        Float?   @db.Float
+  VENDEDOR           String?  @db.VarChar(3)
+  COMISSAO           Float?   @db.Float
+  CUSTO              Float?   @db.Float
+  OPERADOR           String?  @db.VarChar(3)
+  SEQUENCIA          Int      @id @default(autoincrement())
+  EXP_FRANQUEADOR    String?  @db.VarChar(1)
+  CODIGO_VENDEDOR_2  String?  @db.VarChar(3)
+  CODIGO_AG_COMPOSTA String?  @db.VarChar(6)
+}
+
+model caixas_venda {
+  SEQUENCIA                 Int       @id @default(autoincrement())
+  BOLETA                    String?   @db.VarChar(13)
+  CODIGO_PRODUTO            String?   @db.VarChar(9)
+  DESCRICAO                 String?   @db.VarChar(24)
+  QUANTIDADE                Float?    @db.Float
+  VALOR_SUBT                Decimal?  @db.Decimal(19, 4)
+  VALOR_CUSTO_SUBT          Decimal?  @db.Decimal(19, 4)
+  VALOR_UNITARIO            Decimal?  @db.Decimal(19, 4)
+  VALOR_DESCONTO            Decimal?  @db.Decimal(19, 4)
+  LOJA                      String?   @db.VarChar(3)
+  CAIXA                     String?   @db.VarChar(3)
+  VENDEDOR                  String?   @db.VarChar(3)
+  OPERADOR                  String?   @db.VarChar(3)
+  DATA                      DateTime? @db.DateTime(0)
+  HORA                      String?   @db.VarChar(2)
+  CODIGO_CLIENTE            String?   @db.VarChar(6)
+  DESCONTO_CUPOM            Float?    @db.Float
+  DESCONTO_ITEM             Float?    @db.Float
+  COMISSAO_PRODUTO          Float?    @db.Float
+  COMISSAO_DISTRIBUIDA      String?   @db.VarChar(1)
+  DATA_ACERTO               DateTime? @db.DateTime(0)
+  EXP_FRANQUEADOR           String?   @db.VarChar(1)
+  TIPO_CADASTRO             String?   @db.VarChar(1)
+  CODIGO_VENDEDOR_2         String?   @db.VarChar(3)
+  ALIQUOTA                  String?   @db.VarChar(4)
+  PERCENTUAL_TRIBUTO        Float?    @db.Float
+  NUM_ITEM                  String?   @db.VarChar(3)
+  CODIGO_UNIDADE            String?   @db.VarChar(3)
+  VALOR_ACRESCIMO           Float?    @db.Float
+  HORA_ECF                  String?   @db.VarChar(5)
+  TIPO_VENDA                String?   @db.VarChar(6)
+  INDICE_PROMOCAO_SCANNTECH Int?
+  FLG_EM_PROMOCAO_SCANNTECH String?   @db.Char(1)
+  ID_PROMOCAO_SCANNTECH     String?   @db.VarChar(14)
+  BCICMS                    String?   @db.VarChar(255)
+  VALORICMS                 String?   @db.VarChar(255)
+  BCFCP                     String?   @db.VarChar(255)
+  VALORFCP                  String?   @db.VarChar(255)
+  BC                        String?   @db.VarChar(255)
+  VALOREFET                 String?   @db.VarChar(255)
+  VALORICMSSTRETIDO         String?   @db.VarChar(255)
+  VALORFCPSTRETIDO          String?   @db.VarChar(255)
+  VALORPIS                  String?   @db.VarChar(255)
+  VALORCOFINS               String?   @db.VarChar(255)
+  VALORICMSDESON            String?   @db.VarChar(255)
+  SITUACAOTRIBUTARIAICMS    String?   @db.VarChar(255)
+  CFOP_VENDA                String?   @db.VarChar(255)
+  ALIQ_ICMS_BC              String?   @db.VarChar(255)
+  ALIQ_ICMS_DEBITOS         String?   @db.VarChar(255)
+  ALIQ_ICMS_FCP             String?   @db.VarChar(255)
+  SITUACAOTRIBUTARIAPIS     String?   @db.VarChar(255)
+  SITUACAOTRIBUTARIACOFINS  String?   @db.VarChar(255)
+  TRANSACTION_ID            String?   @db.VarChar(255)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model cancelamentos {
+  DATA               DateTime @db.DateTime(0)
+  HORA               String   @db.VarChar(8)
+  CODIGO_AUTORIZADOR String   @db.VarChar(3)
+  OPERADOR           String   @db.VarChar(3)
+  CAIXA              String   @db.VarChar(3)
+  BOLETA             String?  @db.Char(13)
+  CODIGO_INTERNO     String?  @db.Char(6)
+  QUANTIDADE         Float?   @db.Float
+  VALOR_UNITARIO     Float?   @db.Float
+  VALOR_DESCONTO     Float?   @db.Float
+  CODIGO_CLIENTE     String?  @db.VarChar(6)
+  TIPO_CANCELAMENTO  String   @db.Char(2)
+  SISTEMA            String   @db.VarChar(2)
+  TIPO               String?  @db.VarChar(1)
+  COD_LOCAL          String?  @db.VarChar(3)
+  NNF                String?  @db.VarChar(9)
+  CHAVE_ACESSO       String?  @db.VarChar(44)
+  PROTOCOLO          String?  @db.VarChar(15)
+  SERIE              String?  @db.VarChar(3)
+  VENDEDOR           String?  @db.VarChar(3)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model clientes {
+  CODIGO_CLIENTE   String    @db.VarChar(6)
+  NOME             String?   @db.VarChar(40)
+  RUA              String?   @db.VarChar(40)
+  BAIRRO           String?   @db.VarChar(20)
+  CIDADE           String?   @db.VarChar(20)
+  ESTADO           String?   @db.VarChar(2)
+  CEP              String?   @db.VarChar(9)
+  CONTATO          String?   @db.VarChar(100)
+  CPF_CGC          String?   @db.VarChar(18)
+  INSC             String?   @db.VarChar(15)
+  DEBITO           Decimal?  @db.Decimal(19, 4)
+  CREDITO          Decimal?  @db.Decimal(19, 4)
+  SALDO            Decimal?  @db.Decimal(19, 4)
+  DATA             DateTime? @db.DateTime(0)
+  PAI              String?   @db.VarChar(40)
+  MAE              String?   @db.VarChar(40)
+  PERFIL           String?   @db.VarChar(3)
+  GERADO           String?   @db.VarChar(1)
+  CODIGO_TEMP      String?   @db.VarChar(6)
+  DATA_CAD         DateTime? @db.DateTime(0)
+  DATA_ALT         DateTime? @db.DateTime(0)
+  NOME_BANCO1      String?   @db.VarChar(40)
+  TIPO_ENDER       String?   @db.VarChar(1)
+  SEXO             String?   @db.VarChar(1)
+  COD_PROFISSAO    String?   @db.VarChar(4)
+  ESTADO_CIVIL     String?   @db.VarChar(1)
+  EMAIL            String?   @db.VarChar(60)
+  CLIENTE_FIEL     String?   @db.VarChar(1)
+  FANTASIA         String?   @db.VarChar(40)
+  LOCAL_ORIGEM     String?   @db.VarChar(3)
+  NUMERO           String?   @db.VarChar(6)
+  COMPLEMENTO      String?   @db.VarChar(20)
+  CODIGO_MUNICIPIO String?   @db.VarChar(7)
+  CODIGO_PAIS      String?   @db.VarChar(5)
+  INSC_MUNICIPAL   String?   @db.VarChar(15)
+  TIPO_ENDERECO    String?   @db.Char(1)
+  PONTO_ORIGEM     String?   @db.Char(3)
+  OBS1             String?   @db.VarChar(255)
+  OBS2             String?   @db.VarChar(255)
+  OBS3             String?   @db.VarChar(255)
+
+  @@ignore
+}
+
+model estoque {
+  COD_LOCAL                    String    @db.VarChar(3)
+  CODIGO_INTERNO               String    @db.VarChar(9)
+  SALDO_ATUAL                  Float?    @db.Float
+  DEFEITO                      Float?    @db.Float
+  CUSTO_BASE                   Decimal?  @db.Decimal(19, 4)
+  CUSTO                        Decimal?  @db.Decimal(19, 4)
+  CUSTO_MEDIO                  Decimal?  @db.Decimal(19, 4)
+  VALOR_VENDA                  Decimal?  @db.Decimal(19, 4)
+  PERCENTUAL_VENDA             Float?    @db.Float
+  TRIBUTACAO                   String?   @db.VarChar(3)
+  IPI                          Float?    @db.Float
+  TIPO_FRETE                   String?   @db.VarChar(1)
+  FRETE                        Float?    @db.Float
+  DESCONTO                     Float?    @db.Float
+  ENCARGOS_FINANCEIROS         Float?    @db.Float
+  DT_ULTIMA_VD                 DateTime? @db.DateTime(0)
+  CODIGO_ANTERIOR              String?   @db.VarChar(13)
+  PROMOCAO_VALOR_VENDA         Decimal?  @db.Decimal(19, 4)
+  PROMOCAO_DATA_INICIO         DateTime? @db.DateTime(0)
+  PROMOCAO_DATA_FIM            DateTime? @db.DateTime(0)
+  PROMOCAO_QTD_LIMITE          Float?    @db.Float
+  VALOR_VENDA1                 Float?    @db.Float
+  PERC_VENDA1                  Float?    @db.Float
+  VALOR_VENDA2                 Float?    @db.Float
+  PERC_VENDA2                  Float?    @db.Float
+  VALOR_VENDA3                 Float?    @db.Float
+  PERC_VENDA3                  Float?    @db.Float
+  OBSERVACAO                   String?   @db.VarChar(250)
+  DATA_CAD                     DateTime? @db.DateTime(0)
+  DATA_ALT                     DateTime? @db.DateTime(0)
+  COMISSAO                     Float?    @db.Float
+  DESCONTO_MAXIMO              Float?    @db.Float
+  VALOR_VENDA4                 Float?    @db.Float
+  PERC_VENDA4                  Float?    @db.Float
+  ULT_ALT_PRECO                DateTime? @db.DateTime(0)
+  VALOR_VENDA_ANT              Float?    @db.Float
+  SITUACAO                     String?   @db.VarChar(1)
+  QTD_INVENTARIO               Float?    @db.Float
+  IMPOSTOS_IBPT                Float?    @db.Float
+  ESTOQUE_MINIMO               Float?    @db.Float
+  IMPOSTO_FEDERAL              Float?    @db.Float
+  IMPOSTO_ESTADUAL             Float?    @db.Float
+  SITUACAOTRIBUTARIAICMS       String?   @db.VarChar(3)
+  CFOP_VENDA                   String?   @db.VarChar(4)
+  FLG_ENVIAR_IFOOD             String?   @db.Char(1)
+  FLG_PERMITE_EXPEDICAO_REMOTA String?   @db.Char(1)
+  ID_TRAY                      String?   @db.VarChar(255)
+  ID_WBUY                      String?   @db.VarChar(255)
+  FLAG_ENVIAR_TRAY             String?   @db.VarChar(255)
+  FLAG_ENVIAR_WBUY             String?   @db.VarChar(255)
+  ID_VARIACAO_WBUY             String?   @db.VarChar(255)
+  ID_VARIACAO_TRAY             String?   @db.VarChar(255)
+
+  @@id([CODIGO_INTERNO, COD_LOCAL])
+}
+
+model fornecedores {
+  CODIGO_FORNECEDOR String    @id @db.VarChar(4)
+  NOME              String?   @db.VarChar(40)
+  CPF_CGC           String?   @db.VarChar(18)
+  INSC              String?   @db.VarChar(15)
+  RUA               String?   @db.VarChar(40)
+  BAIRRO            String?   @db.VarChar(20)
+  CIDADE            String?   @db.VarChar(20)
+  ESTADO            String?   @db.VarChar(2)
+  CEP               String?   @db.VarChar(9)
+  CONTATO           String?   @db.VarChar(50)
+  DEBITO            Decimal?  @db.Decimal(19, 4)
+  CREDITO           Decimal?  @db.Decimal(19, 4)
+  SALDO             Decimal?  @db.Decimal(19, 4)
+  PRAZO_ENTREGA     Int?
+  PRAZO_PAGTO       Int?
+  TIPO_CUSTO_FRETE  String?   @db.VarChar(1)
+  CUSTO_FRETE       Int?
+  DESCONTO          Decimal?  @db.Decimal(19, 4)
+  DATA_VENDA        DateTime? @db.DateTime(0)
+  DATA_CAD          DateTime? @db.DateTime(0)
+  DATA_ALT          DateTime? @db.DateTime(0)
+  FANTASIA          String?   @db.VarChar(40)
+  TIPO_CADASTRO     String?   @db.VarChar(1)
+  EXP_FRANQUEADOR   String?   @db.VarChar(1)
+  NUMERO            String?   @db.VarChar(6)
+  COMPLEMENTO       String?   @db.VarChar(20)
+  CODIGO_MUNICIPIO  String?   @db.VarChar(7)
+  EMAIL             String?   @db.VarChar(40)
+  TIPO_ENDERECO     String?   @db.Char(1)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model image_timer_controler {
+  LastUpdate String? @db.VarChar(50)
+
+  @@ignore
+}
+
+model imagens_produto {
+  codigo_barras String  @id @db.VarChar(255)
+  img           String? @db.VarChar(255)
+}
+
+model lojas {
+  COD_LOCAL                         String    @id @db.VarChar(3)
+  NOME                              String?   @db.VarChar(40)
+  RAZAO_SOCIAL                      String?   @db.VarChar(40)
+  RUA                               String?   @db.VarChar(40)
+  BAIRRO                            String?   @db.VarChar(20)
+  CIDADE                            String?   @db.VarChar(20)
+  ESTADO                            String?   @db.VarChar(2)
+  CEP                               String?   @db.VarChar(9)
+  CONTATO                           String?   @db.VarChar(40)
+  CPF_CGC                           String?   @db.VarChar(18)
+  INSC                              String?   @db.VarChar(15)
+  DATA_CAD                          DateTime? @db.DateTime(0)
+  DATA_ALT                          DateTime? @db.DateTime(0)
+  GERADO                            String?   @db.VarChar(1)
+  ENDERECO_FTP                      String?   @db.VarChar(50)
+  USUARIO_FTP                       String?   @db.VarChar(20)
+  SENHA_FTP                         String?   @db.VarChar(20)
+  NUMERO                            String?   @db.VarChar(6)
+  COMPLEMENTO                       String?   @db.VarChar(20)
+  CODIGO_CONTADOR                   String?   @db.VarChar(3)
+  CODIGO_MUNICIPIO                  String?   @db.VarChar(7)
+  INSC_MUNICIPAL                    String?   @db.VarChar(15)
+  EMAIL                             String?   @db.VarChar(40)
+  GERA_CONTA_PAGAR_PED              String?   @db.VarChar(1)
+  COD_CONTA_CAIXA                   Int?
+  COD_CENTRO_CUSTO                  String?   @db.VarChar(4)
+  REGIME_TRIBUTARIO                 String?   @db.VarChar(1)
+  TRIBUTACAO                        String?   @db.VarChar(3)
+  CFOP_VENDA                        String?   @db.VarChar(4)
+  SITUACAOTRIBUTARIAICMS            String?   @db.VarChar(3)
+  TIPO_LOJA                         String?   @db.VarChar(1)
+  CODIGO_GO2                        String?   @db.VarChar(6)
+  CODIGO_CEST                       String?   @db.VarChar(7)
+  ORIGEM_MERCADORIA                 String?   @db.VarChar(1)
+  CODIGO_NCM                        String?   @db.VarChar(8)
+  IMPOSTO_FEDERAL                   Float?    @db.Float
+  IMPOSTO_ESTADUAL                  Float?    @db.Float
+  TIPO_ENDERECO                     String?   @db.Char(1)
+  SACOLA_QTD_ITENS                  Float?    @db.Float
+  SACOLA_VAL_DESCONTO               Float?    @db.Float
+  FLG_TRANSMISSION_ATUALIZACAO      String?   @db.VarChar(1)
+  FLG_TRANSMISSION_MOBILE           String?   @db.VarChar(1)
+  SITUACAOTRIBUTARIAPIS             String?   @db.Char(2)
+  ALIQUOTAPERCENTUALPIS             Float?    @db.Float
+  SITUACAOTRIBUTARIACOFINS          String?   @db.Char(2)
+  ALIQUOTAPERCENTUALCOFINS          Float?    @db.Float
+  FLG_ANULA_VAL_IMP_COM_REF_CLI     String?   @db.Char(1)
+  FLG_VINC_CLI_NFCE_CPF_CNPJ_VALIDO String?   @db.Char(1)
+  FLG_IFOOD_INTEGRADO               String?   @db.Char(1)
+  IFOOD_MERCHANT_ID                 String?   @db.VarChar(60)
+  IFOOD_COD_CAIXA                   String?   @db.Char(3)
+  SCANNTECH_INTEGRACAO_HABILITADA   String?   @db.Char(1)
+  SCANNTECH_CODIGO_LOJA             String?   @db.VarChar(50)
+}
+
+model operadores {
+  CODIGO_OPERADOR      String    @id @db.VarChar(3)
+  NOME                 String?   @db.VarChar(40)
+  RUA                  String?   @db.VarChar(40)
+  BAIRRO               String?   @db.VarChar(20)
+  CIDADE               String?   @db.VarChar(20)
+  ESTADO               String?   @db.VarChar(2)
+  CEP                  String?   @db.VarChar(9)
+  CPF_CGC              String?   @db.VarChar(18)
+  INSC                 String?   @db.VarChar(15)
+  FUNCAO               String?   @db.VarChar(1)
+  SALARIO              Decimal?  @db.Decimal(19, 4)
+  SENHA                String?   @db.VarChar(10)
+  GERADO               String?   @db.VarChar(1)
+  LOJA                 String    @db.VarChar(3)
+  NUMERO               String?   @db.VarChar(6)
+  COMPLEMENTO          String?   @db.VarChar(20)
+  TIPO_ENDERECO        String?   @db.Char(1)
+  CODIGO_MUNICIPIO     String?   @db.Char(7)
+  EMAIL                String?   @db.VarChar(40)
+  DATA_CAD             DateTime? @db.DateTime(0)
+  DATA_ALT             DateTime? @db.DateTime(0)
+  COMISSAO             Float?    @db.Float
+  FLG_PERMITE_DESC_MAX String?   @db.Char(1)
+  PERC_DESC_CUPOM      Float?    @db.Float
+  PERC_DESC_ITEM       Float?    @db.Float
+}
+
+model operadores_acoes {
+  COD_OPERADOR String   @db.VarChar(3)
+  COD_ACAO     String   @db.VarChar(3)
+  DATA_CAD     DateTime @db.DateTime(0)
+
+  @@id([COD_OPERADOR, COD_ACAO])
+}
+
+model produtos {
+  CODIGO_INTERNO       String    @id @db.VarChar(9)
+  CODIGO_BARRAS        String?   @db.VarChar(13)
+  CODIGO_BARRA_REF     String?   @db.VarChar(20)
+  DESCRICAO            String?   @db.VarChar(40)
+  DESCRICAO_RESUMIDA   String?   @db.VarChar(24)
+  CODIGO_FORNECEDOR    String?   @db.VarChar(4)
+  CODIGO_COR           String?   @db.VarChar(4)
+  CODIGO_GRADE         String?   @db.VarChar(5)
+  CODIGO_GRUPO_GRADE   String?   @db.VarChar(3)
+  CODIGO_GRUPO         String?   @db.VarChar(4)
+  UNIDADE              String    @db.VarChar(2)
+  CODIGO_MOEDA         String?   @db.VarChar(2)
+  PESO_LIQUIDO         Float?    @db.Float
+  PESO_BRUTO           Float?    @db.Float
+  VALIDADE_DIA         String?   @db.VarChar(3)
+  VALIDADE_MES         String?   @db.VarChar(3)
+  GERADO               String?   @db.VarChar(1)
+  DATA_CAD             DateTime? @db.DateTime(0)
+  DATA_ALT             DateTime? @db.DateTime(0)
+  TIPO_CADASTRO        String?   @db.VarChar(1)
+  CODIGO_CATEGORIA     String?   @db.VarChar(2)
+  CODIGO_MARCA         String?   @db.VarChar(5)
+  SITUACAO             String?   @db.VarChar(1)
+  IAT                  String?   @db.VarChar(1)
+  IPPT                 String?   @db.VarChar(1)
+  CODIGO_NCM           String?   @db.VarChar(8)
+  ORIGEM_MERCADORIA    String?   @db.VarChar(1)
+  CODIGO_CEST          String?   @db.VarChar(7)
+  UNIDADE_COMPRA       String?   @db.VarChar(2)
+  FATOR_UNIDADE_COMPRA Float?    @db.Float
+  GTIN_VENDA           String?   @db.VarChar(20)
+  GERADO_TRAY          String?   @db.VarChar(255)
+  GERADO_WBUY          String?   @db.VarChar(255)
+  COMPRIMENTO          String?   @db.VarChar(255)
+  ALTURA               String?   @db.VarChar(255)
+  LARGURA              String?   @db.VarChar(255)
+}
+
+model produtos_impostos {
+  CODIGO_INTERNO                        String  @db.VarChar(6)
+  ICMS_ISSQN                            String  @db.VarChar(1)
+  SITUACAOTRIBUTARIAICMS                String? @db.VarChar(3)
+  ALIQUOTACALCULOCREDITOICMS            Float?  @db.Float
+  CREDITOAPROVEITADOICMS                Float?  @db.Float
+  MODALIDADEDETERMBCICMSST              String? @db.VarChar(1)
+  PERCREDUCAOBCICMSST                   Float?  @db.Float
+  PERCMARGEMVALADICIONADOICMSST         Float?  @db.Float
+  BCICMSST                              Float?  @db.Float
+  ALIQUOTAICMSST                        Float?  @db.Float
+  VALORICMSST                           Float?  @db.Float
+  UFICMSSTDEVIDOOPERACAOICMSST          String? @db.VarChar(2)
+  MODALIDADEDETERMBCICMS                String? @db.VarChar(1)
+  PERCREDUCAOBCICMS                     Float?  @db.Float
+  BCICMS                                Float?  @db.Float
+  ALIQUOTAICMS                          Float?  @db.Float
+  VALORICMS                             Float?  @db.Float
+  PERCBCOPERACAOPROPRIAICMS             Float?  @db.Float
+  MOTIVODESONERACAOICMS                 String? @db.VarChar(1)
+  SITUACAOTRIBUTARIAIPI                 String? @db.VarChar(2)
+  CLASSEENQUADRAMENTOIPI                String? @db.VarChar(5)
+  CODIGOENQUADRAMENTOIPI                String? @db.VarChar(3)
+  CNPJPRODUTORIPI                       String? @db.VarChar(18)
+  CODIGOSELOCONTROLEIPI                 String? @db.VarChar(60)
+  QTDSELOCONTROLEIPI                    Float?  @db.Float
+  TIPOCALCULOIPI                        String? @db.VarChar(1)
+  VALORBASECALCULOIPI                   Float?  @db.Float
+  ALIQUOTAIPI                           Float?  @db.Float
+  QTDTOTALUNIDADEPADRAOIPI              Float?  @db.Float
+  VALORPORUNIDADEIPI                    Float?  @db.Float
+  VALORIPI                              Float?  @db.Float
+  SITUACAOTRIBUTARIAPIS                 String? @db.VarChar(2)
+  TIPOCALCULOPIS                        String? @db.VarChar(1)
+  VALORBASECALCULOPIS                   Float?  @db.Float
+  ALIQUOTAPERCENTUALPIS                 Float?  @db.Float
+  ALIQUOTAREAISPIS                      Float?  @db.Float
+  QTDVENDIDAPIS                         Float?  @db.Float
+  VALORPIS                              Float?  @db.Float
+  TIPOCALCULOPISST                      String? @db.VarChar(1)
+  VALORBASECALCULOPISST                 Float?  @db.Float
+  ALIQUOTAPERCENTUALPISST               Float?  @db.Float
+  ALIQUOTAREAISPISST                    Float?  @db.Float
+  QTDVENDIDAPISST                       Float?  @db.Float
+  VALORPISST                            Float?  @db.Float
+  SITUACAOTRIBUTARIACOFINS              String? @db.VarChar(2)
+  TIPOCALCULOCOFINS                     String? @db.VarChar(1)
+  VALORBASECALCULOCOFINS                Float?  @db.Float
+  ALIQUOTAPERCENTUALCOFINS              Float?  @db.Float
+  ALIQUOTAREAISCOFINS                   Float?  @db.Float
+  QTDVENDIDACOFINS                      Float?  @db.Float
+  VALORCOFINS                           Float?  @db.Float
+  TIPOCALCULOCOFINSST                   String? @db.VarChar(1)
+  VALORBASECALCULOCOFINSST              Float?  @db.Float
+  ALIQUOTAPERCENTUALCOFINSST            Float?  @db.Float
+  ALIQUOTAREAISCOFINSST                 Float?  @db.Float
+  QTDVENDIDACOFINSST                    Float?  @db.Float
+  VALORCOFINSST                         Float?  @db.Float
+  VALORBASECALCULOIMPORTACAO            Float?  @db.Float
+  VALORDESPESASADUANEIRASIMPORTACAO     Float?  @db.Float
+  VALORIOFIMPORTACAO                    Float?  @db.Float
+  VALORIMPOSTOIMPORTACAO                Float?  @db.Float
+  TRIBUTACAOISSQN                       String? @db.VarChar(1)
+  VALORBASECALCULOISSQN                 Float?  @db.Float
+  ALIQUOTAISSQN                         Float?  @db.Float
+  LISTASERVICOISSQN                     String? @db.VarChar(4)
+  UFISSQN                               String? @db.VarChar(2)
+  MUNICIPIOOCORRENCIAISSQN              String? @db.VarChar(7)
+  VALORISSQN                            Float?  @db.Float
+  PERCICMSFCPUFDESTINTERESTADUAL        Float?  @db.Float
+  VALORBASECALCUFDESTINTERESTADUAL      Float?  @db.Float
+  ALIQINTUFDESTINTERESTADUAL            Float?  @db.Float
+  ALIQUOTAINTERESTADUALINTERESTADUAL    String? @db.VarChar(1)
+  PERCPROVPARTILHAINTERESTADUAL         String? @db.VarChar(1)
+  VALORICMSPARTILHAUFDESTINTERESTADUAL  Float?  @db.Float
+  VALORICMSPARTILHAUFREMETINTERESTADUAL Float?  @db.Float
+  VALORICMSRELFCPUFDESTINTERESTADUAL    Float?  @db.Float
+  COD_LOCAL                             String  @db.VarChar(3)
+  GERADO                                String? @db.VarChar(1)
+  BCFCPST                               Float?  @db.Float
+  ALIQUOTAFCPST                         Float?  @db.Float
+  VALORFCPST                            Float?  @db.Float
+  BCICMSSTRETIDO                        Float?  @db.Float
+  ALIQUOTAICMSSTRETIDO                  Float?  @db.Float
+  VALORICMSSTRETIDO                     Float?  @db.Float
+  VALORSUBSTITUIDO                      Float?  @db.Float
+  BCFCPSTRETIDO                         Float?  @db.Float
+  ALIQUOTAFCPSTRETIDO                   Float?  @db.Float
+  VALORFCPSTRETIDO                      Float?  @db.Float
+  PERCREDUCAOBCEFET                     Float?  @db.Float
+  BCEFET                                Float?  @db.Float
+  ALIQUOTAEFET                          Float?  @db.Float
+  VALOREFET                             Float?  @db.Float
+  FLG_FORMA_CALCULO_DESON               String? @db.Char(1)
+  ALIQUOTADESON                         Float?  @db.Float
+  CODIGO_BENEFICIARIO                   String? @db.VarChar(10)
+
+  @@id([CODIGO_INTERNO, COD_LOCAL])
+}
+
+model produtos_similares {
+  CODIGO_INTERNO String    @db.VarChar(9)
+  CODIGO_BARRAS  String    @db.VarChar(14)
+  QUANTIDADE     Float?    @db.Float
+  DATA_CAD       DateTime? @db.DateTime(0)
+  DATA_ALT       DateTime? @db.DateTime(0)
+  TIPO           String?   @db.VarChar(1)
+  GTIN_VENDA     String?   @db.VarChar(20)
+
+  @@id([CODIGO_INTERNO, CODIGO_BARRAS])
+}
+
+model produtos_tipo_valor {
+  ID_TIPO_VALOR      Int       @id @default(autoincrement())
+  CODIGO_INTERNO     String?   @db.VarChar(9)
+  DESCRICAO          String?   @db.VarChar(20)
+  DESCRICAO_RESUMIDA String?   @db.VarChar(4)
+  VALOR              Float?    @db.Float
+  DATA_CAD           DateTime? @db.DateTime(0)
+  PERCENTUAL         Float?    @db.Float
+  COD_LOCAL          String?   @db.VarChar(3)
+}
+
+model status_pedido {
+  row_number Int       @id
+  data       DateTime? @db.Date
+  produto    String?   @db.VarChar(255)
+  quantidade Int?
+  fornecedor String?   @db.VarChar(255)
+  status     String?   @db.VarChar(255)
+}
+
+model tab_cfop {
+  CODIGO    String    @id @db.VarChar(4)
+  DESCRICAO String    @db.VarChar(65)
+  DATA_CAD  DateTime? @db.DateTime(0)
+  DATA_ALT  DateTime? @db.DateTime(0)
+}
+
+model tab_fechamentos {
+  FECHAMENTO            String?   @db.VarChar(15)
+  DATA_CAD              DateTime? @db.DateTime(0)
+  DATA_ALT              DateTime? @db.DateTime(0)
+  GERADO                String?   @db.VarChar(1)
+  ACAO_FECHAMENTO       String?   @db.VarChar(2)
+  CODIGO                String    @id @db.VarChar(2)
+  PAGTO_IMPRESSORA      String?   @db.VarChar(2)
+  ACAO_FECHAMENTO2      String?   @db.VarChar(2)
+  ACAO_FINANCEIRO       String?   @db.VarChar(2)
+  COD_CARTAO_CREDITO    String?   @db.VarChar(3)
+  COD_CONTA_CAIXA       Int?
+  COD_CAIXA             String?   @db.VarChar(3)
+  COD_TIPO_CONTA        String?   @db.VarChar(2)
+  CENTRO_CUSTO          String?   @db.VarChar(4)
+  CODIGO_ADMINISTRADORA String?   @db.VarChar(2)
+  PAGAMENTO_FISCO       String?   @db.VarChar(2)
+  DESC_PAGAMENTO_FISCO  String?   @db.VarChar(75)
+  DESCRICAO_FISCO       String?   @db.VarChar(20)
+  FLG_PERMITE_SANGRIA   String?   @db.Char(1)
+  PAGAMENTO_SCANNTECH   String?   @db.Char(2)
+  FLG_GRUPO_CARTAO      String?   @db.Char(1)
+}
+
+model tab_ifood_fechamentos {
+  TIPO_PAGAMENTO     String  @id @db.VarChar(20)
+  COD_FECHAMENTO_GO2 String? @db.Char(2)
+  DESCRICAO          String? @db.VarChar(50)
+}
+
+model tab_modelos_tributacao {
+  CODIGO             String    @db.VarChar(3)
+  COD_TRIBUTO        String    @db.VarChar(3)
+  DESCRICAO          String    @db.VarChar(20)
+  CODIGO_TRIBUTO_ECF String    @db.VarChar(4)
+  GERADO             String?   @db.VarChar(1)
+  DATA_CAD           DateTime? @db.DateTime(0)
+  DATA_ALT           DateTime? @db.DateTime(0)
+
+  @@id([CODIGO, COD_TRIBUTO])
+}
+
+model tab_natureza_operacao {
+  CODIGO        String    @id @db.VarChar(3)
+  DESCRICAO     String    @db.VarChar(50)
+  DATA_CAD      DateTime? @db.DateTime(0)
+  DATA_ALT      DateTime? @db.DateTime(0)
+  TIPO_NATUREZA String?   @db.VarChar(1)
+}
+
+model tab_pagto_impressora {
+  CODIGO    String    @id @db.VarChar(2)
+  DESCRICAO String    @db.VarChar(30)
+  DATA_CAD  DateTime? @db.DateTime(0)
+  DATA_ALT  DateTime? @db.DateTime(0)
+}
+
+model tab_tributos {
+  CODIGO             String    @id @db.VarChar(3)
+  CODIGO_TRIBUTO     String?   @db.VarChar(4)
+  COD_LOCAL          String?   @db.VarChar(3)
+  TRIBUTO            String?   @db.VarChar(20)
+  TIPO_TRIBUTO       String?   @db.VarChar(1)
+  PERCENTUAL_TRIBUTO Float?    @db.Float
+  DATA_CAD           DateTime? @db.DateTime(0)
+  DATA_ALT           DateTime? @db.DateTime(0)
+  GERADO             String?   @db.VarChar(1)
+  EXP_FRANQUEADOR    String?   @db.VarChar(1)
+  ALIQUOTA           String?   @db.VarChar(4)
+}
+
+view vw_dprodutos {
+  CODIGO_INTERNO     String   @unique @db.VarChar(9)
+  DESCRICAO          String?  @db.VarChar(40)
+  VALOR_VAREJO       Decimal? @db.Decimal(19, 4)
+  VALOR_ATACADO      Decimal? @db.Decimal(19, 4)
+  VALOR_REVENDA      Decimal? @db.Decimal(19, 4)
+  CUSTO              Decimal? @db.Decimal(19, 4)
+  SALDO_ATUAL        Float?   @db.Float
+  ESTOQUE_MINIMO     Float?   @db.Float
+  FORNECEDOR         String?  @db.VarChar(40)
+  categoria_nome     String?  @db.VarChar(40)
+  img                String?  @db.VarChar(255)
+}
